@@ -1,12 +1,29 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using Microsoft.VisualBasic.Devices;
 
 namespace PCCommander;
 
 public partial class MainWindow : Window
 {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
+    private class MemoryStatus
+    {
+        public uint Length = (uint)Marshal.SizeOf<MemoryStatus>();
+        public uint MemoryLoad;
+        public ulong TotalPhysical;
+        public ulong AvailablePhysical;
+        public ulong TotalPageFile;
+        public ulong AvailablePageFile;
+        public ulong TotalVirtual;
+        public ulong AvailableVirtual;
+        public ulong AvailableExtendedVirtual;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+    private static extern bool GlobalMemoryStatusEx([In, Out] MemoryStatus buffer);
+
     public MainWindow()
     {
         InitializeComponent();
@@ -17,10 +34,15 @@ public partial class MainWindow : Window
     {
         try
         {
-            OsValue.Text = $"{Environment.OSVersion.VersionString}";
+            OsValue.Text = Environment.OSVersion.VersionString;
             CpuValue.Text = Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER") ?? "Недоступно";
-            var memory = new ComputerInfo().TotalPhysicalMemory;
-            MemoryValue.Text = $"{memory / 1024d / 1024 / 1024:0.0} ГБ";
+
+            var memory = new MemoryStatus();
+            if (GlobalMemoryStatusEx(memory))
+                MemoryValue.Text = $"{memory.TotalPhysical / 1024d / 1024 / 1024:0.0} ГБ";
+            else
+                MemoryValue.Text = "Недоступно";
+
             StatusText.Text = $"Данные Windows получены · {DateTime.Now:T}";
         }
         catch (Exception ex)
