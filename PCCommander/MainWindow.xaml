@@ -17,16 +17,16 @@
                     <TextBlock Text="Центр управления ПК" Foreground="#91A0B5" FontSize="12" Margin="4,0,0,26"/>
                 </StackPanel>
                 <StackPanel x:Name="Navigation">
-                    <Button Content="Главная" Tag="Главная" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Мониторинг системы" Tag="Мониторинг системы" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Устройства" Tag="Устройства" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Fan Control" Tag="Fan Control" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Игры и FPS" Tag="Игры и FPS" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Gaming Optimizer" Tag="Gaming Optimizer" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Планировщик" Tag="Планировщик" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Диски и доступ" Tag="Диски и доступ" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Защита и проверка" Tag="Защита и проверка" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
-                    <Button Content="Инструменты" Tag="Инструменты" Click="Navigation_Click" Style="{StaticResource NavButton}"/>
+                    <Button Content="Главная" Tag="Главная" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Мониторинг системы" Tag="Мониторинг системы" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Устройства" Tag="Устройства" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Fan Control" Tag="Fan Control" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Игры и FPS" Tag="Игры и FPS" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Gaming Optimizer" Tag="Gaming Optimizer" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Планировщик" Tag="Планировщик" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Диски и доступ" Tag="Диски и доступ" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Защита и проверка" Tag="Защита и проверка" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
+                    <Button Content="Инструменты" Tag="Инструменты" Click="Navigation_Click" Style="{DynamicResource NavButton}"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Margin="4,20,4,8">
                     <TextBlock Text="Версия 0.1.0 · ранняя сборка" Foreground="#718096" FontSize="11"/>
