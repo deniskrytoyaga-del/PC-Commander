@@ -1,0 +1,11 @@
+<Application x:Class="PCCommander.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#0B0F17"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#131A26"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#65D6AD"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#91A0B5"/>
+    </Application.Resources>
+</Application>
